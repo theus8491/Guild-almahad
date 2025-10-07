@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  background: linear-gradient(180deg, #000, #1a1a1a);
+  color: #ffd700;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+/* Tela de bloqueio */
+.tela-bloqueio {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0.95), #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+.bloqueio-caixa {
+  background: rgba(20, 20, 20, 0.9);
+  border: 2px solid #b8860b;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.bloqueio-caixa h2 {
+  color: #ffd700;
+  font-size: 1.8em;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px #b8860b;
+}
+
+.bloqueio-caixa span {
+  color: #fff;
+  text-shadow: 0 0 10px #ffd700;
+}
+
+.botoes {
+  display: flex;
+  justify-content: space-around;
+}
+
+.botoes button {
+  background-color: #b8860b;
+  color: #000;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botoes button:hover {
+  background-color: #ffd700;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+/* Mensagem para quem clicou em "Não" */
+.mensagem-nao {
+  color: #aaa;
+  font-size: 1em;
+  margin-top: 15px;
+  min-height: 20px;
+}
+
+/* Conteúdo oculto até liberar */
+.oculto {
+  display: none;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #ffd700, 0 0 20px #b8860b;
+  letter-spacing: 2px;
+}
+
+table {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #b8860b;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+th, td {
+  padding: 15px;
+  border: 1px solid #b8860b;
+  font-size: 1.2em;
+}
+
+th {
+  background: #2a2a2a;
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+td {
+  background: #111;
+  color: #fff;
+}
+
+tr:hover td {
+  background: #222;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 1em;
+  color: #aaa;
+}
+
+.boas-vindas {
+  font-size: 1.3em;
+  color: #ffd700;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #b8860b;
+  line-height: 1.6;
+}
