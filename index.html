@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guild Almahad - Cronograma</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- Tela de bloqueio -->
@@ -15,7 +15,7 @@
           <button id="btnSim">Sim ⚔️</button>
           <button id="btnNao">Não ❌</button>
         </div>
-        <p id="mensagemNao" class="mensagem-nao"></p>
+        <p id="mensagemNao" class="mensagem-nao">Acesso negado ❌</p>
       </div>
     </div>
 
@@ -28,18 +28,64 @@
         Que a honra, a lealdade e a força da Guild <strong>Almahad</strong> estejam contigo em cada batalha. ⚔️
       </p>
 
+      <!-- Filtros -->
+      <div class="filtros">
+        <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+        <button class="filtro-btn" data-filtro="gvg">GVG ⚔️</button>
+        <button class="filtro-btn" data-filtro="descanso">Descanso 😴</button>
+      <button class="filtro-btn" data-filtro="eventos">Eventos </button>
+          </div>
+
+      <!-- Tabela -->
       <table>
         <tr>
           <th>Dia</th>
+          <th>Mapa</th>
           <th>Atividades</th>
+          <th>Castelo</th>
         </tr>
-        <tr><td>Segunda</td><td>Navio 🚢 / Gruta ⚔️</td></tr>
-        <tr><td>Terça</td><td>Almonicon M5 🔥</td></tr>
-        <tr><td>Quarta</td><td>GVG MERMEM ⚔️</td></tr>
-        <tr><td>Quinta</td><td>Navio 🚢 / Gruta ⚔️</td></tr>
-        <tr><td>Sexta</td><td>Almonicon M5 🔥</td></tr>
-        <tr><td>Sábado</td><td>GVG MERMEM ⚔️</td></tr>
-        <tr><td>Domingo</td><td>Descanso 😴</td></tr>
+        <tr data-categoria="eventos"> 
+          <td>Segunda</td>
+          <td>Ayvondil</td>
+          <td>Navio 🚢 / Gruta 20:00 </td>
+          <td>21:00 🏰</td>
+        </tr>
+        <tr data-categoria="eventos">
+          <td>Terça</td>
+          <td>Almahad</td>
+          <td>Almonicon  20:00
+          <td>21:00 🏰</td>
+        </tr>
+        <tr data-categoria="gvg"> 
+          <td>Quarta</td>
+          <td>Ayvondil</td>
+          <td>GVG MERMEM ⚔️  19:15 </td>
+          <td>FREE SEA 🏰</td>
+        </tr>
+        <tr data-categoria="eventos"> 
+          <td>Quinta</td>
+          <td>Castelo</td>
+          <td>Navio 🚢 / Gruta 20:00  </td>
+          <td>21:00 🏰</td>
+        </tr>
+        <tr data-categoria="eventos"> 
+          <td>Sexta</td>
+          <td>Boss</td>
+          <td>Almonicon 20:00 🔥
+          <td>21:00 🏰</td>
+        </tr>
+        <tr data-categoria="gvg"> 
+          <td>Sábado</td>
+          <td>Ayvondil</td>
+          <td>GVG MERMEM ⚔️ 19:15</td>
+          <td>FREE SEA 🏰</td>
+        </tr>
+        <tr data-categoria="descanso">  
+          <td>Domingo</td>
+          <td>Descanso</td>
+          <td>Descanso 😴</td>
+          <td>21:00 🏰 </td>
+        </tr>
       </table>
 
       <div class="footer">
