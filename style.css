@@ -65,6 +65,7 @@ body {
   box-shadow: 0 0 10px #ffd700;
 }
 
+/* Mensagem de "Não" */
 .mensagem-nao {
   color: #aaa;
   font-size: 1em;
@@ -211,13 +212,12 @@ tr[data-categoria] {
   border-radius: 40px;
   padding: 12px 0;
   margin: 15px auto 25px;
-  max-width: 700px;
+  max-width: 800px;
   box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
   position: sticky;
   top: 0;
   z-index: 100;
-  overflow-x: auto;        /* permite rolar no celular */
-  -webkit-overflow-scrolling: touch; /* rolagem suave */
+  overflow-x: auto; /* permite rolar no mobile */
 }
 
 .nav-menu ul {
@@ -225,14 +225,16 @@ tr[data-categoria] {
   margin: 0;
   padding: 0;
   display: flex;
-  justify-content: flex-start; /* alinha à esquerda para scroll */
+  justify-content: center; /* centraliza no meio */
   align-items: center;
-  flex-wrap: nowrap;
-  min-width: max-content; /* largura mínima baseada no conteúdo */
+  flex-wrap: nowrap; /* impede quebrar linha */
+  min-width: 320px;
+  gap: 10px;
 }
 
 .nav-menu li {
-  flex: 0 0 auto; /* impede que os botões comprimam demais */
+  flex: 0 0 auto;
+  text-align: center;
 }
 
 .nav-menu a {
@@ -274,6 +276,7 @@ tr[data-categoria] {
     padding: 8px 12px;
   }
 
+  /* Menu horizontal ajustado no celular */
   .nav-menu {
     border-radius: 25px;
     padding: 8px 0;
