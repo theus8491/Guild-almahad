@@ -156,11 +156,30 @@ tr:hover td {
   background: #222;
 }
 
-/* ====== Cores por categoria ====== */
-tr[data-categoria="castelo"] td { color: #ffd700; }
-tr[data-categoria="gvg"] td { color: #ff4c4c; }
-tr[data-categoria="boss"] td { color: #4cff74; }
-tr[data-categoria="descanso"] td { color: #bbb; }
+/* ====== Cores e brilhos por categoria ====== */
+tr[data-categoria="gvg"] td {
+  color: #ff4c4c;
+  background: rgba(255, 76, 76, 0.08);
+}
+tr[data-categoria="gvg"] {
+  box-shadow: 0 0 15px rgba(255, 76, 76, 0.4);
+}
+
+tr[data-categoria="eventos"] td {
+  color: #4cff74;
+  background: rgba(76, 255, 116, 0.08);
+}
+tr[data-categoria="eventos"] {
+  box-shadow: 0 0 15px rgba(76, 255, 116, 0.4);
+}
+
+tr[data-categoria="descanso"] td {
+  color: yellow;
+  background: rgba(255, 255, 100, 0.05);
+}
+tr[data-categoria="descanso"] {
+  box-shadow: 0 0 10px rgba(255, 255, 100, 0.3);
+}
 
 /* ====== Animações ====== */
 @keyframes fadeIn {
@@ -168,8 +187,14 @@ tr[data-categoria="descanso"] td { color: #bbb; }
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes pulsarBrilho {
+  0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); }
+  100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+}
+
 tr[data-categoria] {
-  animation: fadeIn 0.5s ease;
+  animation: fadeIn 0.5s ease, pulsarBrilho 3s ease-in-out infinite;
 }
 
 /* ====== Rodapé ====== */
@@ -180,7 +205,53 @@ tr[data-categoria] {
   text-shadow: 0 0 5px #333;
 }
 
-/* ====== Responsividade ====== */
+/* ====== MENU DE NAVEGAÇÃO (melhorado) ====== */
+.nav-menu {
+  background: linear-gradient(90deg, #000, #1a1a1a);
+  border: 2px solid #b8860b;
+  border-radius: 40px;
+  padding: 12px 0;
+  margin: 15px auto 25px;
+  max-width: 700px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+.nav-menu a {
+  color:#ffd700;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.1em;
+  padding: 10px 18px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 10px red;
+}
+
+.nav-menu a:hover {
+  background: gold;
+  color: #000;
+  box-shadow: 0 0 15px gold;
+  transform: scale(1.05);
+}
+
+/* Efeito de clique */
+.nav-menu a:active {
+  transform: scale(0.95);
+}
+
+/* ====== Responsivo ====== */
 @media (max-width: 600px) {
   h1 {
     font-size: 2em;
@@ -194,5 +265,19 @@ tr[data-categoria] {
   .filtro-btn {
     font-size: 0.9em;
     padding: 8px 12px;
+  }
+
+  .conteudo-com-imagem {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .conteudo-com-imagem .texto {
+    text-align: center;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 10px;
   }
 }
