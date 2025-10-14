@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guild Almahad - Mapa 5</title>
+    <style>
+      /* ===== IMPORTAÇÃO DE FONTES ===== */
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=UnifrakturCook:wght@700&display=swap');
+
+      /* ===== ESTILO GERAL ===== */
+      body {
+        margin: 0;
+        font-family: 'Cinzel', serif;
+        background: radial-gradient(circle at top, #0b0b10 0%, #000 100%);
+        color: #f6d38a;
+        text-align: center;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAAA1BMVEXz8/M/yI74AAAAAXRSTlMAQObYZgAAAAtJREFUCNdjYMAAAAABAAH/FpXjAAAAAElFTkSuQmCC') repeat;
+        opacity: 0.08;
+        pointer-events: none;
+        animation: fog 60s linear infinite;
+      }
+
+      @keyframes fog {
+        0% { background-position: 0 0; }
+        100% { background-position: 1000px 0; }
+      }
+
+      /* ===== MENU ===== */
+      .nav-menu {
+        background: linear-gradient(90deg, #1a001f, #000);
+        border-bottom: 2px solid #ff7518;
+        box-shadow: 0 0 20px rgba(255, 117, 24, 0.4);
+        padding: 12px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .nav-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .nav-menu a {
+        color: #ff7518;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: 0.3s;
+      }
+
+      .nav-menu a:hover {
+        color: #fff;
+        text-shadow: 0 0 10px #ff7518;
+      }
+
+      /* ===== TÍTULO ===== */
+      h1 {
+        font-family: 'UnifrakturCook', cursive;
+        font-size: 2.5em;
+        color: #ff7518;
+        text-shadow: 0 0 20px #6a0dad, 0 0 40px #ff7518;
+        margin: 30px 0 20px;
+      }
+
+      /* ===== CONTAINER CENTRAL ===== */
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      /* ===== BLOCO DE IMAGENS E VÍDEO ===== */
+      .imagens-lado-a-lado {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        background: rgba(30, 0, 30, 0.8);
+        border: 2px solid #6a0dad;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 0 25px rgba(255, 117, 24, 0.5);
+        width: 100%;
+      }
+
+      .imagens-lado-a-lado img,
+      .imagens-lado-a-lado video {
+        width: 100%;
+        max-width: 280px;
+        border: 2px solid #ff7518;
+        border-radius: 10px;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+      }
+
+      .imagens-lado-a-lado img:hover,
+      .imagens-lado-a-lado video:hover {
+        transform: scale(1.05);
+      }
+
+      .texto {
+        max-width: 600px;
+        text-align: center;
+      }
+
+      .texto h2 {
+        color: #ff7518;
+        text-shadow: 0 0 10px #6a0dad;
+        margin-top: 10px;
+      }
+
+      .texto p {
+        color: #f6d38a;
+        line-height: 1.5;
+        font-size: 1em;
+      }
+
+      /* ===== FILTROS ===== */
+      .filtros {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .filtro-btn {
+        background: #1a001f;
+        border: 2px solid #ff7518;
+        color: #ff7518;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .filtro-btn:hover,
+      .filtro-btn.ativo {
+        background: #ff7518;
+        color: #000;
+        box-shadow: 0 0 15px #ff7518;
+      }
+
+      /* ===== TABELA ===== */
+      table {
+        width: 100%;
+        max-width: 900px;
+        border-collapse: collapse;
+        margin: 30px auto;
+        background: rgba(30, 0, 30, 0.8);
+        border: 2px solid #6a0dad;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(255, 117, 24, 0.4);
+      }
+
+      th, td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #6a0dad;
+      }
+
+      th {
+        background: #1a001f;
+        color: #ff7518;
+        text-transform: uppercase;
+        font-size: 0.9em;
+      }
+
+      td {
+        color: #f6d38a;
+        font-size: 0.95em;
+      }
+
+      tr:hover {
+        background: rgba(255, 117, 24, 0.1);
+      }
+
+      /* ===== RESPONSIVIDADE ===== */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2em;
+        }
+
+        table, th, td {
+          font-size: 0.85em;
+        }
+
+        .texto p {
+          font-size: 0.95em;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-menu ul {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        h1 {
+          font-size: 1.8em;
+        }
+
+        .imagens-lado-a-lado {
+          padding: 15px;
+        }
+
+        .imagens-lado-a-lado img,
+        .imagens-lado-a-lado video {
+          max-width: 90%;
+        }
+
+        .filtro-btn {
+          padding: 6px 10px;
+          font-size: 0.9em;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html">🏠 Cronograma</a></li>
+      </ul>
+    </nav>
+
+    <h1>📍 Baú da Guild</h1>
+
+    <div class="container">
+      <div class="imagens-lado-a-lado">
+        <img src="bau guild t3.png" alt="Mapa 5 - Parte 1" />
+        <img src="bau 23.png" alt="Mapa 5 - Parte 2" />
+      </div>
+
+      <div class="imagens-lado-a-lado">
+        <video controls loop muted poster="capa_do_video.jpg">
+          <source src="bau v.webm" type="video/mp4" />
+          Seu navegador não suporta vídeo.
+        </video>
+
+        <div class="texto">
+          <h2>bau guild / Visão Geral</h2>
+          
+        </div>
+      </div>
+
+      <div class="filtros">
+        <button class="filtro-btn ativo" onclick="filtrar('todos')">Todos</button>
+        <button class="filtro-btn" onclick="filtrar('stam')">🍾 STAM</button>
+        <button class="filtro-btn" onclick="filtrar('Ticket')">🎟️ Ticket</button>
+        <button class="filtro-btn" onclick="filtrar('revive')">💀 Revive</button>
+        <button class="filtro-btn" onclick="filtrar('reparo')">🏹 Reparo</button>
+        <button class="filtro-btn" onclick="filtrar('hp')">❤️ Pot HP</button>
+        <button class="filtro-btn" onclick="filtrar('ap100')">🧙🏻 AP 100%</button>
+        <button class="filtro-btn" onclick="filtrar('ap150')">🧙🏻 AP 150%</button>
+        <button class="filtro-btn" onclick="filtrar('xp150')">🧞‍♂️ XP 150%</button>
+      </div>
+
+      <section id="cronograma">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Unidade</th>
+              <th>Set</th>
+              <th>Preço Unidade</th>
+              <th>Preço Set</th>
+              <th>Farm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-categoria="stam">
+              <td>Stam</td><td>1</td><td>10</td><td>10k</td><td>100K</td><td>Castelo 🏰</td>
+            </tr>
+            <tr data-categoria="Ticket">
+              <td>Arena Ticket</td><td>--</td><td>50</td><td>--</td><td>7,5k</td><td>Arena 🎟️</td>
+            </tr>
+            <tr data-categoria="revive">
+              <td>Revive</td><td>1</td><td>10</td><td>2,500</td><td>25k</td><td>Morte 💀</td>
+            </tr>
+            <tr data-categoria="reparo">
+              <td>Reparo</td><td>1</td><td>10</td><td>800G</td><td>8K</td><td>Armas 🏹</td>
+            </tr>
+            <tr data-categoria="hp">
+              <td>POT HP</td><td>--</td><td>10</td><td>--</td><td>2K</td><td>Cura ❤️</td>
+            </tr>
+            <tr data-categoria="ap100">
+              <td>Pot AP</td><td>100%</td><td>10</td><td>2k</td><td>20k</td><td>Nível 🧙🏻</td>
+            </tr>
+            <tr data-categoria="ap150">
+              <td>Pot AP</td><td>150%</td><td>--</td><td>7K</td><td>--</td><td>Nível 🧙🏻</td>
+            </tr>
+            <tr data-categoria="xp150">
+              <td>Pot XP</td><td>150%</td><td>--</td><td>7K</td><td>--</td><td>Nível 🧞‍♂️</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <script>
+      function filtrar(categoria) {
+        const linhas = document.querySelectorAll("tbody tr");
+        const botoes = document.querySelectorAll(".filtro-btn");
+        botoes.forEach(btn => btn.classList.remove("ativo"));
+        event.target.classList.add("ativo");
+
+        linhas.forEach(linha => {
+          linha.style.display =
+            categoria === "todos" || linha.dataset.categoria === categoria
+              ? ""
+              : "none";
+        });
+      }
+    </script>
+  </body>
+</html>

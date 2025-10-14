@@ -1,146 +1,184 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guild Almahad - Mapa 4</title>
-    <link rel="stylesheet" href="style.css" />
-    <style>
-      body {
-        margin: 0;
-        font-family: 'Cinzel', serif;
-        background: linear-gradient(180deg, #000, #1a1a1a);
-        color: #ffd700;
-        text-align: center;
-        padding: 40px 20px;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guild Almahad - Mapa 5 | Localização</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== FONTES ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=UnifrakturCook:wght@700&display=swap');
 
-      .nav-menu {
-        background-color: #1a1a1a;
-        padding: 10px;
-        border-radius: 50px;
-        margin: 10px 0 40px;
-      }
+    /* ===== BASE GERAL ===== */
+    body {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      background: radial-gradient(circle at center top, #1a001f 0%, #000 100%);
+      color: #f6d38a;
+      text-align: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
 
-      .nav-menu ul {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        list-style: none;
-        padding: 0;
-      }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: #1a001f;
+      opacity: 0.15;
+      pointer-events: none;
+      animation: fog 60s linear infinite;
+      z-index: -1;
+    }
 
-      .nav-menu a {
-        color: lightblue;
-        padding: 8px;
-        border-radius: 4px;
-        text-decoration: none;
-      }
+    @keyframes fog {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(1.1); }
+    }
 
-      .nav-menu a:hover {
-        color: #fff;
-        text-shadow: 0 0 8px lightblue;
-      }
+    /* ===== MENU ===== */
+    .nav-menu {
+      background: linear-gradient(90deg, #1a001f, #000);
+      border-bottom: 2px solid #ff7518;
+      box-shadow: 0 0 20px rgba(255, 117, 24, 0.4);
+      padding: 10px 0;
+      margin: 10px 0 40px;
+    }
 
-      h1 {
-        font-size: 2.5em;
-        text-shadow: 0 0 10px #ffd700, 0 0 20px #b8860b;
-        margin-bottom: 30px;
-      }
+    .nav-menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
 
-      /* ====== Container de imagens + texto ====== */
-      .imagens-lado-a-lado {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 30px;
-        flex-wrap: wrap;
-        background: rgba(0, 0, 0, 0.6);
-        border: 2px solid #b8860b;
-        border-radius: 15px;
-        padding: 30px;
-        box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
-        max-width: 900px;
-        margin: 0 auto;
-      }
+    .nav-menu a {
+      color: #ff7518;
+      padding: 8px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
 
-      .imagens-lado-a-lado img {
-        width: 250px;
-        border: 2px solid lightblue;
-        border-radius: 10px;
-        transition: transform 0.4s ease;
-      }
+    .nav-menu a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #ff7518;
+    }
 
-      .imagens-lado-a-lado img:hover {
-        transform: scale(1.05);
-      }
+    /* ===== TÍTULOS ===== */
+    h1 {
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 3em;
+      color: #ff7518;
+      text-shadow: 0 0 20px #6a0dad, 0 0 40px #ff7518;
+      margin: 40px 0 30px;
+    }
 
+    h2 {
+      color: #f6d38a;
+      text-shadow: 0 0 8px #ff7518;
+      margin-top: 0;
+    }
+
+    /* ===== CONTEINER ===== */
+    .imagens-lado-a-lado {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: rgba(30, 0, 30, 0.8);
+      border: 2px solid #6a0dad;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(255, 117, 24, 0.5);
+      max-width: 900px;
+      margin: 30px auto;
+    }
+
+    .imagens-lado-a-lado img,
+    .imagens-lado-a-lado video {
+      width: 250px;
+      max-width: 100%;
+      height: auto;
+      border: 2px solid #ff7518;
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+      box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+    }
+
+    .imagens-lado-a-lado img:hover,
+    .imagens-lado-a-lado video:hover {
+      transform: scale(1.05);
+    }
+
+    .texto {
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .texto p {
+      color: #e0e0e0;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
       .texto {
-        max-width: 400px;
-        text-align: left;
+        text-align: center;
       }
+    }
+  </style>
+</head>
 
-      .texto h2 {
-        color: #ffd700;
-        text-shadow: 0 0 8px #b8860b;
-      }
+<body>
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="index.html">🏠 Cronograma</a></li>
+    </ul>
+  </nav>
 
-      .texto p {
-        color: #fff;
-        font-size: 1.1em;
-        line-height: 1.6;
-      }
+  <h1>📍 Localização dos Eventos - Mapa 4</h1>
 
-      @media (max-width: 700px) {
-        .texto {
-          text-align: center;
-        }
-      }
-    </style>
-  </head>
+  <div class="imagens-lado-a-lado">
+    <img src="Agrupamento navio.png" alt="Local do Agrupamento T5 (Navio)">
+    <img src="navio galera.png" alt="Ilha Navio / Local de Chegada">
+    <div class="texto">
+      <h2>Local de Chegada / Navio</h2>
+      <p>
+        Imagem superior: Local do agrupamento T5 do mapa 4 / local de chegada.<br><br>
+        Este é o ponto de encontro antes de prosseguir para o Mapa 4.
+      </p>
+    </div>
+  </div>
 
-  <body>
-    <nav class="nav-menu">
-      <ul>
-        <li><a href="index.html">🏠 Cronograma</a></li>
-      </ul>
-    </nav>
+  <div class="imagens-lado-a-lado">
+    <video width="250" controls loop muted poster="capa_do_video.jpg">
+      <source src="gruta.mp4" type="video/mp4">
+      Seu navegador não suporta a tag de vídeo.
+    </video>
+    <div class="texto">
+      <h2>Gruta / Visão Geral</h2>
+      <p>Assista a este pequeno clipe para ter uma prévia do ambiente e da localização.</p>
+    </div>
+  </div>
 
-    <h1>📍 Localização dos Eventos - Mapa 4</h1>
-
-    <div class="imagens-lado-a-lado">
-      <img src="Agrupamento navio.png" alt="Mapa 4 - Parte 1">
-      <img src="ilha navio .png" alt="Mapa 4 - Parte 2">
-
-      <div class="texto">
-        <h2>Navio mapa 4</h2>
-        <p>
-          Imagem 1: local do Agrupamento t5 do mapa 4! Imagem 2: Ilha da gaivota - Cemitério dos navios!  
-          <br /><br />
-          Reúna-se nos locais marcados antes dos eventos e mantenha o espírito
-          de equipe forte! ⚔️🔥
-        </p>
-      </div>
-   <div class="imagens-lado-a-lado">
-      <img src="gruta agrupamento.png" alt="Mapa 4 - Parte 1">
-      <img src="ilha gruta.png" alt="Mapa 4 - Parte 2">
-   <div class="texto">
-        <h2> Gruta mapa 4</h2>
-        <p>
-          Imagem 1: Local do Agrupamento do mapa 4! imagem 2: Gruta abissal - Cemitério dos navios!
-          <br /><br />
-          Reúna-se nos locais marcados antes dos eventos e mantenha o espírito
-          de equipe forte! ⚔️🔥
-        </p>
-      </div>
-   
-   
-   
-   
-   
-   
-  
-  </body>
+  <div class="imagens-lado-a-lado">
+    <img src="gruta agrupamento.png" alt="Mapa 5 - Agrupamento Gruta 1">
+    <img src="Gruta gg.png" alt="Mapa 5 - Agrupamento Gruta 2">
+    <div class="texto">
+      <h2>Gruta</h2>
+      <p>
+        Imagem superior: Agrupamento para a primeira parte da Gruta.<br>
+        Imagem inferior: Ponto de encontro para a segunda parte da Gruta.<br><br>
+        Reúna-se nos locais marcados antes dos eventos e mantenha o espírito de equipe forte! ⚔️🔥
+      </p>
+    </div>
+  </div>
+</body>
 </html>
-
-

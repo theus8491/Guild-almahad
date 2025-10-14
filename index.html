@@ -1,114 +1,338 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guild Almahad - Cronograma</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Guild Almahad — Noite dos Espíritos 🎃</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 
-  <body>
-    <!-- ====== MENU ====== -->
-    <nav class="nav-menu">
-  <ul>
-    <li><a href="mapa 4.html">Evento mapa 4</a></li>
-    <li><a href="mapa 5.html">Evento mapa 5</a></li>
-    <li><a href="mermem.html">Mermem</a></li>
-  </ul>
-</nav>
+  <style>
+    /* ===== RESET ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- ====== TELA DE BLOQUEIO ====== -->
-    <div id="telaBloqueio" class="tela-bloqueio">
-      <div class="bloqueio-caixa">
-        <h2>Você faz parte da Guild <span>Almahad</span>?</h2>
-        <div class="botoes">
-          <button id="btnSim">Sim ⚔️</button>
-          <button id="btnNao">Não ❌</button>
-        </div>
-        <p id="mensagemNao" class="mensagem-nao">Acesso negado ❌</p>
+    /* ===== ESTILO GERAL ===== */
+    body {
+      font-family: 'Cinzel', serif;
+      background: radial-gradient(circle at top, #0b0b10 0%, #000 100%);
+      color: #f6d38a;
+      text-align: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== TELA DE BLOQUEIO ===== */
+    .tela-bloqueio {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .bloqueio-caixa {
+      background: rgba(26, 0, 31, 0.9);
+      border: 2px solid #ff7518;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 20px #ff7518;
+      max-width: 90%;
+      width: 400px;
+    }
+
+    .bloqueio-caixa h2 {
+      color: #ff7518;
+      margin-bottom: 10px;
+    }
+
+    .bloqueio-caixa p {
+      color: #f6d38a;
+      margin-bottom: 20px;
+    }
+
+    .botoes button {
+      background: #ff7518;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .botoes button:hover {
+      background: #ffa94d;
+      box-shadow: 0 0 10px #ff7518;
+    }
+
+    /* ===== MENU ===== */
+    .nav-menu {
+      background: linear-gradient(90deg, #1a001f, #000);
+      border-bottom: 2px solid #ff7518;
+      box-shadow: 0 0 20px rgba(255, 117, 24, 0.4);
+      padding: 12px 0;
+      margin-bottom: 40px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .nav-menu ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav-menu a {
+      color: #ff7518;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #ff7518;
+    }
+
+    /* ===== CABEÇALHO ===== */
+    h1 {
+      font-size: 3em;
+      color: #ff7518;
+      text-shadow: 0 0 15px #6a0dad, 0 0 25px #ff7518;
+      margin-bottom: 15px;
+    }
+
+    .boas-vindas {
+      font-size: 1.2em;
+      line-height: 1.5;
+      color: #f6d38a;
+      margin-bottom: 40px;
+    }
+
+    /* ===== FILTROS ===== */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filtro-btn {
+      background: #1a001f;
+      border: 2px solid #ff7518;
+      color: #ff7518;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 8px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filtro-btn:hover,
+    .filtro-btn.ativo {
+      background: #ff7518;
+      color: #000;
+      box-shadow: 0 0 12px #ff7518;
+    }
+
+    /* ===== TABELA ===== */
+    table {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: collapse;
+      margin: 0 auto 40px;
+      background: rgba(30, 0, 30, 0.8);
+      border: 2px solid #6a0dad;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255, 117, 24, 0.4);
+    }
+
+    th, td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #6a0dad;
+      font-size: 0.95em;
+    }
+
+    th {
+      background: #1a001f;
+      color: #ff7518;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: #f6d38a;
+    }
+
+    tr:hover {
+      background: rgba(255, 117, 24, 0.1);
+    }
+
+    /* ===== RODAPÉ ===== */
+    .footer {
+      padding: 25px;
+      border-top: 2px solid #6a0dad;
+      background: rgba(20, 0, 20, 0.9);
+      box-shadow: 0 -5px 20px rgba(255, 117, 24, 0.3);
+    }
+
+    .footer p {
+      margin: 5px 0;
+      color: #f6d38a;
+      font-size: 0.95em;
+    }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.3em;
+      }
+
+      table {
+        font-size: 0.85em;
+      }
+
+      th, td {
+        padding: 10px 6px;
+      }
+
+      .bloqueio-caixa {
+        width: 90%;
+        padding: 20px;
+      }
+
+      .nav-menu ul {
+        gap: 12px;
+      }
+
+      .filtro-btn {
+        font-size: 0.9em;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== TELA DE BLOQUEIO ===== -->
+  <div class="tela-bloqueio" id="telaBloqueio">
+    <div class="bloqueio-caixa">
+      <h2>🎃 Bem-vindo à Noite dos Espíritos 🎃</h2>
+      <p><span>Somente os bravos entram...</span></p>
+      <div class="botoes">
+        <button onclick="entrar()">Entrar</button>
       </div>
+      <div class="mensagem-nao" id="mensagemNao"></div>
     </div>
+  </div>
 
-    <!-- ====== CONTEÚDO PRINCIPAL ====== -->
-    <div id="conteudoPrincipal" class="oculto">
-      <h1>Guild Almahad ⚔️</h1>
+  <!-- ===== MENU ===== -->
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="mapa 4.html">🏰 Mapa 4</a></li>
+      <li><a href="#cronograma">🕯 Cronograma</a></li>
+      <li><a href="mapa 5.html">🎭 Mapa 5</a></li>
+      <li><a href="bau.html">🧑🏻‍✈️ Baú da Guild</a></li>
+      <li><a href="#contato">📜 Em breve</a></li>
+    </ul>
+  </nav>
 
-      <p class="boas-vindas">
-        Seja bem-vindo(a), guerreiro(a)!  
-        Que a honra, a lealdade e a força da Guild <strong>Almahad</strong> estejam contigo em cada batalha. ⚔️
-      </p>
+  <!-- ===== CABEÇALHO ===== -->
+  <header id="inicio">
+    <h1>Guild Almahad</h1>
+    <p class="boas-vindas">
+      Quando a lua sangrenta ascende, o reino desperta.<br>
+      Prepare-se para desafios, feitiços e glória eterna sob o luar sombrio.
+    </p>
+  </header>
 
-      <!-- ====== FILTROS ====== -->
-      <div class="filtros">
-        <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
-        <button class="filtro-btn" data-filtro="gvg">GVG ⚔️</button>
-        <button class="filtro-btn" data-filtro="descanso">Descanso 😴</button>
-        <button class="filtro-btn" data-filtro="eventos">Eventos</button>
-      </div>
+  <!-- ===== FILTROS ===== -->
+  <div class="filtros">
+    <button class="filtro-btn ativo" onclick="filtrar('todos')">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('gvg')">🩸 Guerras (GvG)</button>
+    <button class="filtro-btn" onclick="filtrar('eventos')">🎭 Eventos</button>
+    <button class="filtro-btn" onclick="filtrar('descanso')">💀 Descanso</button>
+  </div>
 
-      <!-- ====== TABELA ====== -->
-      <table>
-        <thead>
-          <tr>
-            <th>Dia</th>
-            <th>Mapa</th>
-            <th>Atividades</th>
-            <th>Castelo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-categoria="eventos">
-            <td>Segunda</td>
-            <td>Ayvondil</td>
-            <td>Navio 🚢 / Gruta 20:00</td>
-            <td>21:00 🏰</td>
-          </tr>
-          <tr data-categoria="eventos">
-            <td>Terça</td>
-            <td>Almahad</td>
-            <td>Almonicon 20:00</td>
-            <td>21:00 🏰</td>
-          </tr>
-          <tr data-categoria="gvg">
-            <td>Quarta</td>
-            <td>Ayvondil</td>
-            <td>GVG MERMEM ⚔️ 19:15</td>
-            <td>FREE SEA 🏰</td>
-          </tr>
-          <tr data-categoria="eventos">
-            <td>Quinta</td>
-            <td>Castelo</td>
-            <td>Navio 🚢 / Gruta 20:00</td>
-            <td>21:00 🏰</td>
-          </tr>
-          <tr data-categoria="eventos">
-            <td>Sexta</td>
-            <td>Boss</td>
-            <td>Almonicon 20:00 🔥</td>
-            <td>21:00 🏰</td>
-          </tr>
-          <tr data-categoria="gvg">
-            <td>Sábado</td>
-            <td>Ayvondil</td>
-            <td>GVG MERMEM ⚔️ 19:15</td>
-            <td>FREE SEA 🏰</td>
-          </tr>
-          <tr data-categoria="descanso">
-            <td>Domingo</td>
-            <td>Descanso</td>
-            <td>Descanso 😴</td>
-            <td>21:00 🏰</td>
-          </tr>
-        </tbody>
-      </table>
+  <!-- ===== TABELA ===== -->
+  <section id="cronograma">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Mapa</th>
+          <th>Evento</th>
+          <th>Horário</th>
+          <th>Categoria</th>
+          <th>Farm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-categoria="eventos">
+          <td>Segunda</td><td>Ayvondil</td><td>Navio/Gruta</td><td>20:00</td><td>Guild 🧙🏻</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="eventos">
+          <td>Terça</td><td>Almahad</td><td>Almonicon</td><td>20:00</td><td>Guild 🧙🏻</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="gvg">
+          <td>Quarta</td><td>Ayvondil</td><td>Mermem 🧜🏻‍♂️</td><td>19:15</td><td>GvG 💥</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="eventos">
+          <td>Quinta</td><td>Ayvondil</td><td>Navio/Gruta</td><td>20:00</td><td>Guild 🧙🏻</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="eventos">
+          <td>Sexta</td><td>Almahad</td><td>Almonicon</td><td>20:00</td><td>Guild 🧙🏻</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="gvg">
+          <td>Sábado</td><td>Ayvondil</td><td>Mermem 🧜🏻‍♂️</td><td>19:15</td><td>GvG 💥</td><td>Castelo 🏰</td>
+        </tr>
+        <tr data-categoria="descanso">
+          <td>Domingo</td><td>Descanso</td><td>--</td><td>--</td><td>--</td><td>Castelo 🏰</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-      <!-- ====== RODAPÉ ====== -->
-      <footer class="footer">
-        Warspear Online - Cronograma Oficial da Guild Almahad 
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="footer" id="contato">
+    <p>🕸 Guild Almahad — “Sombras que lutam pela eternidade.” 🕸</p>
+    <p>© 2025 - Evento Especial de Halloween 🎃</p>
+  </footer>
 
-      </footer>
-    </div>
+  <script>
+    function entrar() {
+      document.getElementById("telaBloqueio").style.display = "none";
+    }
 
-    <script src="script.js"></script>
-  </body>
+    function filtrar(categoria) {
+      const linhas = document.querySelectorAll("tbody tr");
+      const botoes = document.querySelectorAll(".filtro-btn");
+
+      botoes.forEach(b => b.classList.remove("ativo"));
+      document.querySelector(`.filtro-btn[onclick="filtrar('${categoria}')"]`)?.classList.add("ativo");
+
+      linhas.forEach(linha => {
+        linha.style.display =
+          categoria === "todos" || linha.dataset.categoria === categoria ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
 </html>
